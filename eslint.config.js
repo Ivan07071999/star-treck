@@ -19,7 +19,7 @@ import perfectionist from "eslint-plugin-perfectionist";
 import vitestGlobals from 'eslint-plugin-vitest-globals';
 
 export default tseslint.config([
-  globalIgnores(['dist', 'vite.config.ts', 'node_modules']),
+  globalIgnores(['dist', 'vite.config.ts', 'node_modules', 'next-env.d.ts']),
   {
     files: ['**/*.{ts,tsx}'],
     extends: [
@@ -95,6 +95,12 @@ export default tseslint.config([
           ignore: ['README.md', 'vite-env.d.ts'],
         },
       ],
+    },
+  },
+  {
+    files: ['src/app/layout.tsx'],
+    rules: {
+      'react-refresh/only-export-components': 'off',
     },
   },
 ]);

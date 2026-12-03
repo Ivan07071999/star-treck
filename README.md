@@ -1,69 +1,13 @@
-# React + TypeScript + Vite
+# Каталог сезонов Star Trek
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Веб-приложение со списком телесезонов вселенной Star Trek. На главной странице можно искать сезон по названию, открывать карточку с эпизодами, отмечать сезоны и скачивать подборку в CSV. Интерфейс доступен на английском и русском, со светлой и тёмной темой. Данные о сезонах и эпизодах загружаются из [STAPI](https://stapi.co).
 
-Currently, two official plugins are available:
+## Инструменты
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Приложение собрано на **Next.js 16** и **React 19**. Разметка и логика написаны на **TypeScript**. В режиме разработки Next.js запускается через **Turbopack**.
 
-## Expanding the ESLint configuration
+Состояние списка, поиска и выбранных сезонов хранится в **Redux Toolkit** и подключается через **React Redux**. Карточка сезона запрашивается отдельно через **RTK Query**.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Тексты интерфейса лежат в JSON-файлах для английского и русского языков. Стили написаны на обычном CSS и CSS-модулях.
 
-```js
-export default tseslint.config([
-  globalIgnores(["dist"]),
-  {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from "eslint-plugin-react-x";
-import reactDom from "eslint-plugin-react-dom";
-
-export default tseslint.config([
-  globalIgnores(["dist"]),
-  {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs["recommended-typescript"],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
-```
+Проверки кода делают **ESLint** и **Prettier**. Тесты компонентов запускаются на **Vitest** в среде **jsdom**, с **Testing Library** и **user-event**. Для этих тестов подключён **Vite** с плагином React.

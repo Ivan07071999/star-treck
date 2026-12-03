@@ -17,7 +17,6 @@ describe('MyButton component', () => {
     expect(button).toBeInTheDocument();
     expect(button).toHaveTextContent('Test button');
     expect(button).toHaveClass('_myBtn_fe0956');
-    screen.debug();
   });
 
   it('handle button click', async () => {

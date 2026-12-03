@@ -14,5 +14,15 @@
 
 .navbar__links a:hover {
   color: var(--accent-color);
-  text-shadow: 0 0 8px var(--accent-color);
+  text-shadow: var(--heading-shadow);
+}
+
+body.light .navbar__links a {
+  color: var(--text-dark);
+  -webkit-text-stroke: 0;
+}
+
+body.light .navbar__links a:hover {
+  color: var(--accent-color);
+  text-shadow: none;
 }

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import {
   MyButton,
   MyInput,
@@ -12,6 +13,9 @@ import { t } from '../../utils/internationalization';
 
 export const SearchSection = ({ locale }: { locale: string }) => {
   const dispatch = useAppDispatch();
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
   const { allSeasons } = useAppSelector((state) => state.UIReducer);
   const [searchQuery, setSearchQuery] = useState<string>('');
 
@@ -30,6 +34,9 @@ export const SearchSection = ({ locale }: { locale: string }) => {
       dispatch(setFilteredSeasons(filteredSeasons));
     }
     dispatch(setPageNumber(1));
+    const params = new URLSearchParams(searchParams.toString());
+    params.set('page', '1');
+    router.replace(`${pathname}?${params.toString()}`, { scroll: false });
   };
 
   const handleKeyPress = (e: React.KeyboardEvent<HTMLInputElement>) => {

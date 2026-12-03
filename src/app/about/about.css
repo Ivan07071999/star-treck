@@ -1,0 +1,43 @@
+.about-page {
+  width: min(720px, calc(100% - 32px));
+  margin: 48px auto 72px;
+  padding: 28px 32px 36px;
+  background: var(--panel-dark);
+  color: var(--text-light);
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius);
+}
+
+body.light .about-page {
+  background: #ffffff;
+  color: var(--text-dark);
+  border-color: var(--border-light);
+  box-shadow: 0 2px 10px rgba(28, 45, 75, 0.06);
+}
+
+.about-lead {
+  margin: 16px 0 0;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.about-page section {
+  margin-top: 24px;
+}
+
+.about-page h2 {
+  margin-bottom: 8px;
+  font-size: 1.05rem;
+}
+
+.about-page p {
+  margin: 0;
+  line-height: 1.7;
+}
+
+@media (max-width: 768px) {
+  .about-page {
+    margin: 24px auto 48px;
+    padding: 20px 18px 24px;
+  }
+}

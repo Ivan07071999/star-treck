@@ -6,6 +6,10 @@
   box-shadow: 0 0 20px rgba(0, 191, 255, 0.15);
 }
 
+body.light .pagination {
+  box-shadow: none;
+}
+
 .pagination-button {
   background-color: var(--accent-color);
   color: white;
@@ -20,7 +24,7 @@
 
 .pagination-button:hover {
   background-color: var(--accent-hover);
-  box-shadow: 0 0 15px var(--accent-color);
+  box-shadow: var(--glow);
 }
 
 @media (max-width: 1024px) {

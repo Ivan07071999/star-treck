@@ -2,6 +2,12 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { SearchSection } from './SearchSection';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 
+vi.mock('next/navigation', () => ({
+  useRouter: () => ({ replace: vi.fn() }),
+  usePathname: () => '/',
+  useSearchParams: () => new URLSearchParams('locale=en'),
+}));
+
 vi.mock('../../hooks', () => ({
   useAppSelector: vi.fn(),
   useAppDispatch: vi.fn(),
@@ -69,6 +75,5 @@ describe('SearchSection component', () => {
       ],
       type: 'uiState/setFilteredSeasons',
     });
-    screen.debug();
   });
 });

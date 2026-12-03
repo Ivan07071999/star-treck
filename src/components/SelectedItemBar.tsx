@@ -14,16 +14,17 @@ export const SelectedItemsBar = () => {
   const handleDownload = () => {
     if (items.length === 0) return;
 
+    const csvField = (value: string | number) => `"${String(value).replace(/"/g, '""')}"`;
     const headers = ['Title', 'Series', 'Season Number', 'Episodes', 'URL'];
     const csvContent = [
       headers.join(','),
       ...items.map((item) =>
         [
-          `"${item.title}"`,
-          `"${item.seriesTitle}"`,
+          csvField(item.title),
+          csvField(item.seriesTitle),
           item.seasonNumber,
-          item.numberOfEpisodes || 'N/A',
-          `"${item.url}"`,
+          csvField(item.numberOfEpisodes ?? 'N/A'),
+          csvField(item.url),
         ].join(',')
       ),
     ].join('\n');
@@ -37,6 +38,7 @@ export const SelectedItemsBar = () => {
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+    URL.revokeObjectURL(url);
   };
 
   if (items.length === 0) return null;

@@ -3,20 +3,18 @@
   padding: 12px 15px;
   font-size: 1rem;
   border-radius: var(--radius);
-  border: 1px solid var(--border-light);
+  border: 1px solid var(--input-border);
   transition: all var(--transition);
-  background-color: white;
-  color: var(--text-dark);
+  background-color: var(--input-bg);
+  color: var(--input-color);
+}
+
+.myInput::placeholder {
+  color: var(--text-muted);
 }
 
 .myInput:focus {
   border-color: var(--accent-color);
-  box-shadow: 0 0 10px var(--accent-color);
+  box-shadow: var(--focus-glow);
   outline: none;
-}
-
-.dark .myInput {
-  background-color: rgba(20,25,45,0.9);
-  color: var(--border-light);
-  border-color: var(--border-dark);
 }

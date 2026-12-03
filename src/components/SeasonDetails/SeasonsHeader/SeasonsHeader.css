@@ -4,12 +4,10 @@
   margin: 30px 0;
   border: 1px solid var(--border-light);
   background-color: var(--bg-panel-light);
+  color: var(--text-dark);
+  box-shadow: 0 2px 10px rgba(28, 45, 75, 0.05);
   transition: transform var(--transition), box-shadow var(--transition);
 }
-
-/* .light .season-header {
-  background: radial-gradient(ellipse at left, #141414 0%, var(--bg-light) 160%)
-} */
 
 .season-detailTitle {
   font-family: 'Orbitron', sans-serif;
@@ -23,6 +21,8 @@
 .dark .season-header {
   background-color: var(--panel-dark);
   border-color: var(--border-dark);
+  color: var(--text-light);
+  box-shadow: none;
 }
 
 .dark .season-detailTitle {

@@ -101,5 +101,4 @@ describe('EpisodeList component', () => {
     expect(screen.queryByText(/Stardate:/)).not.toBeInTheDocument();
     expect(screen.queryByText(/Production number:/)).not.toBeInTheDocument();
   });
-  screen.debug();
 });

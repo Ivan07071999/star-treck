@@ -1,4 +1,9 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+
+vi.mock('next/navigation', () => ({
+  usePathname: () => '/about',
+  useSearchParams: () => new URLSearchParams('locale=en&seasonId=season-1&page=2'),
+}));
 import { Header } from './Header';
 import ThemeContext from '../../../context/ThemeContext';
 import { ReactNode } from 'react';
@@ -22,9 +27,12 @@ describe('Header component', () => {
       </TestThemeProvider>
     );
 
-    expect(screen.getByText(/Star Trek/i)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Star Trek/i })).toHaveAttribute('href', '/?locale=en');
     expect(screen.getByText(/En/i)).toBeInTheDocument();
-    expect(screen.getByText(/En/i)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Ru' })).toHaveAttribute(
+      'href',
+      '/about?locale=ru&seasonId=season-1&page=2'
+    );
     expect(screen.getByText(/Reset cache/i)).toBeInTheDocument();
     expect(screen.getByText(/☀️/i)).toBeInTheDocument();
   });

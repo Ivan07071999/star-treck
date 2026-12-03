@@ -3,14 +3,15 @@
   border-radius: var(--radius);
   padding: 16px;
   background-color: var(--bg-panel-light);
+  color: var(--text-dark);
   transition: transform var(--transition), box-shadow var(--transition);
   position: relative;
-  box-shadow: 0 0 16px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 2px 10px rgba(28, 45, 75, 0.06);
 }
 
 .season-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 0 20px var(--accent-color);
+  box-shadow: var(--card-hover-shadow);
 }
 
 .dark .season-card {
@@ -29,14 +30,14 @@
   margin: 0;
   color: var(--accent-color);
   padding-bottom: 6px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid var(--divider);
   font-family: 'Orbitron', sans-serif;
   font-size: 1.1rem;
 }
 
 .card-footer {
   text-align: center;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid var(--divider);
   padding-top: 10px;
   margin-top: 15px;
 }
@@ -44,7 +45,7 @@
 .click-hint {
   font-size: 0.85rem;
   font-style: italic;
-  color: #bbb;
+  color: var(--text-muted);
   transition: color 0.3s;
 }
 

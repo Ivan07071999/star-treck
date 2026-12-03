@@ -115,6 +115,6 @@ describe('SeasonDetails component', () => {
 
     const { SeasonDetails } = await import('./SeasonDetails');
     render(<SeasonDetails locale="en" />);
-    expect(screen.getByText('An error occurred while fetching season details')).toBeInTheDocument();
+    expect(screen.getByText('en:details.error')).toBeInTheDocument();
   });
 });

@@ -1,6 +1,6 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import { SeasonService } from '../../app/API';
-import type { Season, ResponseType, SelectSeason } from '../../index';
+import type { Season, SelectSeason } from '../../index';
 
 export type SeasonResponse = {
   season: SelectSeason;
@@ -11,6 +11,9 @@ export const fetchAllSeasons = createAsyncThunk<Season[], void, { rejectValue: s
   async (_, { rejectWithValue }) => {
     try {
       const response = await SeasonService.getAll();
+      if (!response) {
+        return rejectWithValue('There was an error loading seasons.');
+      }
       return response.seasons;
     } catch (err) {
       return rejectWithValue(
@@ -34,7 +37,10 @@ export const fetchSelectSeasons = createAsyncThunk<
   ThunkApiConfig
 >('selectSeason/fetchSelectSeasons', async ({ uid }, { rejectWithValue }) => {
   try {
-    const response: ResponseType = await SeasonService.getSelectSeason(uid);
+    const response = await SeasonService.getSelectSeason(uid);
+    if (!response) {
+      return rejectWithValue('There was an error loading seasons details.');
+    }
     return response;
   } catch (err) {
     return rejectWithValue(

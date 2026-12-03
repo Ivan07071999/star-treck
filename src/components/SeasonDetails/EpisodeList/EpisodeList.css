@@ -1,7 +1,7 @@
 .episodes-title {
   font-family: 'Orbitron', sans-serif;
   color: var(--accent-color);
-  border-bottom: 1px solid rgba(255,255,255,0.2);
+  border-bottom: 1px solid var(--divider);
   margin-bottom: 16px;
   padding-bottom: 8px;
 }
@@ -13,7 +13,7 @@
 }
 
 .episode-card {
-  color: var(--text-light);
+  color: var(--text-dark);
   border: 1px solid var(--border-light);
   border-radius: var(--radius);
   padding: 15px;
@@ -24,14 +24,22 @@
 }
 
 .dark .episode-card {
+  color: var(--text-light);
   background-color: var(--panel-dark);
   border-color: var(--border-dark);
+}
+
+.episode-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
 }
 
 .episode-title {
   font-family: 'Orbitron', sans-serif;
   color: var(--accent-color);
-  border-bottom: 1px solid rgba(255,255,255,0.05);
+  border-bottom: 1px solid var(--divider);
   padding-bottom: 8px;
   margin-top: 0;
   margin-bottom: 8px;
@@ -43,6 +51,10 @@
   padding: 4px 8px;
   border-radius: 10px;
   font-size: 0.8rem;
+}
+
+body.light .feature-badge {
+  color: #fff;
 }
 
 .dark .feature-badge {

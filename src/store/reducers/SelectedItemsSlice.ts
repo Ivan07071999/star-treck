@@ -32,8 +32,11 @@ export const selectedItemsSlice = createSlice({
     clearItems: (state) => {
       state.items = [];
     },
+    replaceItems: (state, action: PayloadAction<SelectedItem[]>) => {
+      state.items = action.payload;
+    },
   },
 });
 
-export const { toggleItemSelection, clearItems } = selectedItemsSlice.actions;
+export const { toggleItemSelection, clearItems, replaceItems } = selectedItemsSlice.actions;
 export default selectedItemsSlice.reducer;

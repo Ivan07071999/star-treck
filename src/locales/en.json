@@ -11,9 +11,36 @@
   "placeholders": {
     "search": "Search"
   },
+  "search": {
+    "empty": "No seasons match this search."
+  },
+  "catalog": {
+    "errorTitle": "Seasons are unavailable",
+    "errorDescription": "The list could not be loaded. STAPI is unavailable or sent a response that is not valid data. Refresh the page to try again."
+  },
+  "season": {
+    "select": "Select season"
+  },
+  "episodes": {
+    "title": "Episodes",
+    "number": "No.",
+    "releaseDate": "Release date",
+    "featureLength": "Full-length",
+    "stardate": "Stardate:",
+    "productionNumber": "Production number:"
+  },
   "about": {
-    "title": "About Us",
-    "description": "This is the about page."
+    "title": "About",
+    "description": "Star Trek Seasons is a catalog of television seasons from the Star Trek universe. Browse the series, open a season, and read episode details without leaving the page.",
+    "catalogTitle": "Seasons",
+    "catalogText": "The main list shows each season with its poster, series, season number, and episode count. Search keeps only titles that match, and the buttons below move through the pages.",
+    "detailsTitle": "Episode details",
+    "detailsText": "Open a season to see the studio and broadcaster, then the episodes: number, US air date, stardate, and production code.",
+    "exportTitle": "A shortlist you can take with you",
+    "exportText": "Check the seasons you want. The bar at the bottom counts the selection, clears it, or downloads it as a CSV file.",
+    "sourceTitle": "Where the data comes from",
+    "sourceText": "Season and episode records are loaded from STAPI, a public Star Trek API.",
+    "sourceLink": "Open STAPI"
   },
   "404": {
     "title": "Page Not Found",
@@ -21,6 +48,7 @@
   },
   "details": {
     "title": "Select a season to view details",
-    "button": "Close"
+    "button": "Close",
+    "error": "Could not load this season. The link may be invalid or the data is temporarily unavailable."
   }
 }

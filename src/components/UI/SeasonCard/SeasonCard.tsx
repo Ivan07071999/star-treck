@@ -2,16 +2,18 @@
 import './SeasonCars.css';
 import { setSelectedSeasonUid, useAppDispatch, useAppSelector, type Season } from '../../../index';
 import { toggleItemSelection, type SelectedItem } from '../../../store/reducers/SelectedItemsSlice';
+import { t } from '../../../utils/internationalization';
 import { useState, useEffect } from 'react';
 import { useRouter, usePathname, useSearchParams } from 'next/navigation';
 import Image from 'next/image';
 
 type SeasonCardProps = {
   season: Season;
+  locale?: string;
   aboveTheFold?: boolean;
 };
 
-export const SeasonCard = ({ season, aboveTheFold = false }: SeasonCardProps) => {
+export const SeasonCard = ({ season, locale = 'en', aboveTheFold = false }: SeasonCardProps) => {
   const dispatch = useAppDispatch();
   const [isSelected, setIsSelected] = useState(false);
 
@@ -67,6 +69,7 @@ export const SeasonCard = ({ season, aboveTheFold = false }: SeasonCardProps) =>
           type="checkbox"
           className="season-checkbox"
           checked={isSelected}
+          aria-label={`${t(locale, 'season.select')}: ${season.title}`}
           onChange={handleCheckboxChange}
           onClick={(e) => e.stopPropagation()}
         />

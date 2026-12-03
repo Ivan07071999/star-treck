@@ -1,7 +1,17 @@
 import { render, screen } from '@testing-library/react';
+import { useSearchParams } from 'next/navigation';
+import { setAllSeasons, setSelectedSeasonUid } from '../../store';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import { Season } from '../../types';
 import { MainPage } from './MainPage';
+
+const mockReplace = vi.fn();
+
+vi.mock('next/navigation', () => ({
+  useSearchParams: vi.fn(() => new URLSearchParams()),
+  useRouter: () => ({ replace: mockReplace }),
+  usePathname: () => '/',
+}));
 
 vi.mock('../../hooks', () => ({
   useAppDispatch: vi.fn(),
@@ -61,6 +71,8 @@ vi.mock('../UI/SeasonCard/SeasonCard', () => ({
   ),
 }));
 
+const seriesTitle = 'Test Series';
+
 describe('MainPage component', () => {
   const mockDispatch = vi.fn();
   const mockSeasons: Season[] = [
@@ -69,7 +81,7 @@ describe('MainPage component', () => {
       title: 'Season 1',
       series: {
         uid: 'series-1',
-        title: 'Test Series',
+        title: seriesTitle,
       },
       seasonNumber: 1,
       numberOfEpisodes: 10,
@@ -88,7 +100,7 @@ describe('MainPage component', () => {
       title: 'Season 2',
       series: {
         uid: 'series-1',
-        title: 'Test Series',
+        title: seriesTitle,
       },
       seasonNumber: 2,
       numberOfEpisodes: 12,
@@ -139,7 +151,9 @@ describe('MainPage component', () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
+    mockReplace.mockClear();
 
+    (useSearchParams as jest.Mock).mockReturnValue(new URLSearchParams());
     (useAppDispatch as jest.Mock).mockReturnValue(mockDispatch);
 
     (useAppSelector as jest.Mock).mockImplementation((selector) => selector(createMockState()));
@@ -194,7 +208,7 @@ describe('MainPage component', () => {
       title: `Season ${i + 1}`,
       series: {
         uid: 'series-1',
-        title: 'Test Series',
+        title: seriesTitle,
       },
       seasonNumber: i + 1,
       numberOfEpisodes: 10,
@@ -244,7 +258,30 @@ describe('MainPage component', () => {
 
     render(<MainPage seasons={mockSeasons} locale="en" />);
 
-    expect(mockDispatch).not.toHaveBeenCalled();
+    expect(mockDispatch).not.toHaveBeenCalledWith(
+      expect.objectContaining({ type: setAllSeasons.type })
+    );
+  });
+
+  it('clears invalid seasonId from the URL when the catalog is loaded', () => {
+    (useSearchParams as jest.Mock).mockReturnValue(
+      new URLSearchParams('seasonId=unknown-season&locale=en')
+    );
+
+    (useAppSelector as jest.Mock).mockImplementation((selector) =>
+      selector(
+        createMockState({
+          UIReducer: {
+            allSeasons: mockSeasons,
+          },
+        })
+      )
+    );
+
+    render(<MainPage seasons={mockSeasons} locale="en" />);
+
+    expect(mockReplace).toHaveBeenCalledWith('/?locale=en');
+    expect(mockDispatch).toHaveBeenCalledWith(setSelectedSeasonUid(null));
   });
 
   it('handles empty seasons array', () => {
@@ -260,6 +297,8 @@ describe('MainPage component', () => {
     );
 
     render(<MainPage seasons={[]} locale="en" />);
-    expect(mockDispatch).not.toHaveBeenCalled();
+    expect(mockDispatch).not.toHaveBeenCalledWith(
+      expect.objectContaining({ type: setAllSeasons.type })
+    );
   });
 });

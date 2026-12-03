@@ -1,7 +1,23 @@
 .details-container {
   flex: 1;
   padding: 1rem;
-  height: 120dvh;
+  max-height: calc(100dvh - 96px);
   overflow-y: auto;
+  position: sticky;
+  top: 88px;
   line-height: 1.6;
+}
+
+.details-error {
+  margin: 0.5rem 0 0;
+  color: var(--text-color);
+}
+
+@media (max-width: 768px) {
+  .details-container {
+    position: static;
+    top: auto;
+    max-height: none;
+    overflow: visible;
+  }
 }

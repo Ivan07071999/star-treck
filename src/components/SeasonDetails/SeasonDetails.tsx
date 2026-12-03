@@ -48,13 +48,13 @@ export const SeasonDetails = ({ locale }: { locale: string }) => {
   return (
     <aside className="details-container">
       <MyButton onClick={handleButtonClick}>{t(locale, 'details.button')}</MyButton>
-      {error && <h1>An error occurred while fetching season details</h1>}
+      {error && <p className="details-error">{t(locale, 'details.error')}</p>}
       {isLoading ? (
         <Loader />
       ) : seasonData ? (
         <>
           <SeasonHeader season={seasonData.season} />
-          <EpisodeList episodes={seasonData.season.episodes} />
+          <EpisodeList episodes={seasonData.season.episodes} locale={locale} />
         </>
       ) : (
         <p>{t(locale, 'details.title')}</p>
