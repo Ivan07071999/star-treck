@@ -1,5 +1,4 @@
 const nextConfig = {
-  distDir: './dist',
   turbopack: {
     rules: {
       '*.svg': {
